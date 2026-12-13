@@ -60,13 +60,12 @@ a { color: inherit; }
   margin: 0 auto; display: flex; align-items: center; gap: 34px;
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex: 0 0 auto; }
-.brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(67,217,208,.28); border-radius: 13px; background: var(--accent-soft); color: var(--accent); }
-.brand-mark svg { width: 29px; height: 29px; overflow: visible; }
-.brand-mark circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
-.brand-mark path { fill: currentColor; }
+.brand-mark { display: grid; flex: 0 0 56px; width: 56px; height: 46px; place-items: center; border: 0; border-radius: 0; background: transparent; }
+.brand-logo { display: block; width: 56px; height: 46px; object-fit: contain; filter: drop-shadow(0 3px 9px rgba(67,217,208,.12)); }
+
 .brand-copy { display: flex; flex-direction: column; line-height: 1.12; }
-.brand-copy strong { font-size: 18px; letter-spacing: .1em; }
-.brand-copy small { margin-top: 4px; color: var(--muted); font-size: 8px; font-weight: 750; letter-spacing: .16em; }
+.brand-copy strong { font-size: 17px; letter-spacing: .14em; }
+.brand-copy small { margin-top: 4px; color: #8fa8bb; font-size: 9px; font-weight: 800; letter-spacing: .24em; }
 .main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(15px, 2.1vw, 30px); margin-left: auto; }
 .main-nav a { color: #b5c5d3; font-size: 13px; font-weight: 620; text-decoration: none; transition: color .18s ease; white-space: nowrap; }
 .main-nav a:hover { color: var(--accent); }
@@ -178,7 +177,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @media (max-width: 720px) {
   html { scroll-padding-top: 76px; }
   .header-inner { width: calc(100% - 30px); min-height: 68px; flex-wrap: wrap; gap: 0 16px; padding: 10px 0; }
-  .brand-mark { width: 37px; height: 37px; }
+  .brand-mark { flex-basis: 48px; width: 48px; height: 40px; }
+  .brand-logo { width: 48px; height: 40px; }
   .brand-copy strong { font-size: 16px; }
   .header-cta { margin-left: auto; }
   .main-nav { order: 3; width: 100%; justify-content: flex-start; gap: 21px; overflow-x: auto; margin: 8px 0 0; padding: 3px 0 5px; scrollbar-width: none; }
