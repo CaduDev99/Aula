@@ -171,7 +171,7 @@ input, select, textarea { max-width: 100%; border: 1px solid var(--aph-line); bo
   margin-inline: auto !important;
 }
 .back-button {
-  display: inline-flex !important;
+  display: flex !important;
   align-items: center;
   justify-content: center;
   width: fit-content;
