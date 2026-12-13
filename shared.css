@@ -143,3 +143,66 @@ input, select, textarea { max-width: 100%; border: 1px solid var(--aph-line); bo
 
 .nav-coming, .module-coming-link { display: inline-flex; align-items: center; padding: 7px 11px; border: 1px dashed var(--aph-line); border-radius: 8px; color: #8097a9; font-size: 10px; }
 .module-coming-link { margin: 0 1rem 1rem; padding: 8px 10px; }
+
+
+/* Centraliza os diferentes modelos de botão de retorno das páginas antigas */
+.voltar-inicio,
+.button-container,
+.btn:has(> .voltar),
+.btn:has(> .back-button),
+.btn:has(.button-container1),
+.btndiv:has(.back-button),
+.divbtn:has(.back-button),
+.button-container1 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 26px auto !important;
+  padding-inline: 12px;
+  text-align: center !important;
+}
+.voltar-inicio > a,
+.btn:has(> .voltar) > .voltar,
+.btn:has(> .back-button) > .back-button,
+.btndiv > .back-button,
+.divbtn > .back-button,
+.button-container1 > a {
+  margin-inline: auto !important;
+}
+.back-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 26px auto !important;
+}
+
+/* Ícones vetoriais padronizados para os cartões de conteúdo */
+.module-image .module-icon {
+  display: block;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  overflow: visible;
+  color: #62e4dc;
+  filter: drop-shadow(0 8px 18px rgba(67, 217, 208, .13));
+  transition: transform .28s ease, color .28s ease, filter .28s ease;
+}
+.module-card:hover .module-image .module-icon {
+  transform: translateY(-3px) scale(1.055);
+  color: #a1fff7;
+  filter: drop-shadow(0 10px 22px rgba(67, 217, 208, .25));
+}
+.module-image {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(55, 183, 177, .16), transparent 56%),
+    linear-gradient(145deg, #10283a, #0a1928) !important;
+}
+.module-image::after { background: linear-gradient(transparent, rgba(6,16,27,.2)) !important; }
+@media (max-width: 420px) {
+  .module-image .module-icon { width: 66px; height: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-image .module-icon { transition: none; }
+}
