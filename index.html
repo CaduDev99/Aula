@@ -1,128 +1,231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="assets/Favicon.png" type="image/x-icon">
-    <title>Atendimento Pré Hospitalar</title>
-
-    <meta property="og:title" content="APH - Suporte Básico de Vida">
-    <meta property="og:description" content="Material de apoio para o curso de APH.">
-    <meta property="og:image" content="https://cadudev99.github.io/Aula/assets/estrela.png">
-    <meta property="og:url" content="https://cadudev99.github.io/Aula/">
-    <meta property="og:type" content="website">
-
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="APH - Suporte Básico de Vida">
-    <meta name="twitter:description" content="Material de apoio interativo para o curso de APH.">
-    <meta name="twitter:image" content="https://cadudev99.github.io/Aula/assets/estrela.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="Portal de apoio didático em Atendimento Pré-Hospitalar: aulas, materiais de consulta e exercícios para estudo de APH.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/Favicon.png" type="image/png">
+  <title>APH | Centro de Estudos</title>
+  <meta property="og:title" content="APH | Centro de Estudos">
+  <meta property="og:description" content="Materiais de estudo, consulta e exercícios de Atendimento Pré-Hospitalar.">
+  <meta property="og:image" content="https://cadudev99.github.io/Aula/assets/estrela.png">
+  <meta property="og:url" content="https://cadudev99.github.io/Aula/">
+  <meta property="og:type" content="website">
 </head>
-
 <body>
-    <header>
-        <nav>
-            <ul class="nav-list">
-                <li><a class="nav-item" href="Execicios e testes/index.html">Exercicios e Testes</a></li>
-                <li><a class="nav-item" href="Instrutores/Index.html">Instrutores</a></li>
-                <li><a class="nav-item" href="Termos Tecnicos/index.html">Termos Técnicos</a></li>
-                <li><a class="nav-item" href="Siglas/index.html">Siglas</a></li>
-                <li><a class="nav-item" href="Empresas/index.html">Empresas</a></li>
-            </ul>
-        </nav>
-    </header>
-    <hr class="hr1">
-    <section>
-        <div class="logo"><img class="img" src="assets/estrela.png" alt="">
-    </section>
-    <section>
-        <div class="btn-1">
-    <button class="btn1" type="button" id="btn1">Estrela da Vida</button>
-</div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    </section>
-    <section class="cards1">
-    <div class="cards-container">
-        <a href="Anatomia Humna/index.html" class="card">
-            <img src="assets/Anatomia.png" alt="Anatomia Humana">
-            <p>Anatomia Humana (Em Breve)</p>
-        </a>
-        <a href="Segurança de cena/index.html" class="card">
-            <img src="assets/cena.png" alt="Segurança de Cena">
-            <p>Segurança de Cena</p>
-        </a>
-        <a href="Engasgo/index.html" class="card">
-            <img class="img1 img-engasgo" src="assets/engasgo.png" alt="Engasgo">
-            <p>Engasgo</p>
-        </a>
-        <a href="Convulção/index.html" class="card">
-            <img src="assets/convulção.png" alt="Convulsão">
-            <p>Convulsão</p>
-        </a>
-        <a href="./PCR/index.html" class="card">
-            <img src="assets/pcr.png" alt="PCR">
-            <p>PCR</p>
-        </a>
-        <a href="./Sincope/index.html" class="card">
-            <img src="assets/desmaio.png" alt="Desmaio">
-            <p>Desmaio</p>
-        </a>
-        <a href="Trauma/index.html" class="card">
-            <img src="assets/Trauma3.png" alt="Trauma">
-            <p>Trauma</p>
-        </a>
-        <a href="Sinais Vitais/index.html" class="card">
-            <img src="assets/vital.png" alt="Trauma">
-            <p>Sinais Vitais</p>
-        </a>
-        <a href="Gestantes/index.html" class="card">
-            <img src="assets/gestante.png" alt="Trauma">
-            <p>Gestantes</p>
-        </a>
-        <a href="Multiplas vitimas/index.html" class="card">
-            <img src="assets/start.png" alt="Trauma">
-            <p>Multiplas Vitimas</p>
-        </a>
-        <a href="Queimados/index.html" class="card">
-            <img src="assets/queimado.png" alt="Trauma">
-            <p>Grandes Queimados</p>
-        </a>
-        <a href="AVC/index.html" class="card">
-            <img src="assets/AVC.png" alt="Trauma">
-            <p>AVE/AIT</p>
-        </a>
-        <a href="Paginas/trauma.html" class="card">
-            <img src="assets/TRM.png" alt="Trauma">
-            <p>TRM - Trauma Raquimedular (Em Breve)</p>
-        </a>
-        <a href="TCE/index.html" class="card">
-            <img src="assets/tce.png" alt="Trauma">
-            <p> TCE</p>
-        </a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="APH Centro de Estudos — página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M21.2 3.5h5.6v12.1h12.1v5.6H26.8v12.1h-5.6V21.2H9.1v-5.6h12.1z" transform="rotate(30 24 24)" />
+            <circle cx="24" cy="24" r="20.5" />
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>APH</strong><small>CENTRO DE ESTUDOS</small></span>
+      </a>
 
-        <a href="o2/index.html" class="card">
-            <img src="assets/o2.png" alt="Trauma">
-            <p>Administração de o2</p>
-        </a>
-
-        <a href="Paginas/trauma.html" class="card">
-            <img src="assets/rmc.png" alt="Trauma">
-            <p>RMC (Em Breve)</p>
-        </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#conteudos">Conteúdos</a>
+        <a href="Execicios e testes/index.html">Exercícios</a>
+        <a href="Instrutores/Index.html">Instrutores</a>
+        <a href="Termos Tecnicos/index.html">Termos técnicos</a>
+        <a href="Siglas/index.html">Siglas</a>
+      </nav>
+      <a class="header-cta" href="Execicios e testes/index.html">Praticar agora <span aria-hidden="true">↗</span></a>
     </div>
-</section>
+  </header>
 
-    <hr class="hr2">
-  <footer>
-    <div><p>Site Criado por Cadu para o curso de APH na Escola Ensino Mais!</p></div>
+  <main id="conteudo">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> APRENDIZADO • CONSULTA • PRÁTICA</div>
+        <h1 id="hero-title">Conhecimento que prepara <span>para agir.</span></h1>
+        <p>Seu espaço de apoio para estudar Atendimento Pré-Hospitalar, revisar conteúdos e praticar o raciocínio que faz diferença no atendimento.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#conteudos">Explorar conteúdos <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="Execicios e testes/index.html">Acessar exercícios <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> Material de apoio para aulas de APH</div>
+      </div>
+      <div class="hero-art" aria-label="Símbolo da Estrela da Vida">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-glow"></div>
+        <svg class="star-of-life" viewBox="0 0 240 240" role="img" aria-labelledby="star-title">
+          <title id="star-title">Estrela da Vida estilizada</title>
+          <path d="M112 22h16v59l51-30 8 14-51 30 51 30-8 14-51-30v59h-16v-59l-51 30-8-14 51-30-51-30 8-14 51 30z" fill="currentColor" opacity=".96"/>
+          <circle cx="120" cy="120" r="106" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".25"/>
+          <path d="M120 69v102M69 120h102" stroke="#071321" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+          <path d="M120 75v90M75 120h90" stroke="#d9fffd" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        </svg>
+        <div class="art-caption"><span class="caption-indicator"></span> CONHECIMENTO EM MOVIMENTO</div>
+      </div>
+    </section>
+
+    <section class="tool-section shell" aria-labelledby="tools-title">
+      <div class="section-heading compact-heading">
+        <div><span class="section-kicker">RECURSOS</span><h2 id="tools-title">Ferramentas de estudo</h2></div>
+        <p>Atalhos para complementar sua aprendizagem.</p>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-card" href="Execicios e testes/index.html"><span class="tool-icon" aria-hidden="true">✳</span><span><strong>Exercícios e testes</strong><small>Questões para testar seus conhecimentos</small></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+        <a class="tool-card" href="Instrutores/Index.html"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Instrutores</strong><small>Conheça os profissionais</small></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+        <a class="tool-card" href="Termos Tecnicos/index.html"><span class="tool-icon" aria-hidden="true">Aa</span><span><strong>Termos técnicos</strong><small>Consulte conceitos e definições</small></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+        <a class="tool-card" href="Siglas/index.html"><span class="tool-icon" aria-hidden="true">ABC</span><span><strong>Siglas</strong><small>Consulte abreviações frequentes</small></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+        <a class="tool-card" href="Empresas/index.html"><span class="tool-icon" aria-hidden="true">⌂</span><span><strong>Empresas</strong><small>Instituições e serviços</small></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+        <a class="tool-card" href="Estrela/estrela.html"><span class="tool-icon" aria-hidden="true">✚</span><span><strong>Estrela da Vida</strong><small>Conheça o símbolo do APH</small></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="content-section shell" id="conteudos" aria-labelledby="content-title">
+      <div class="section-heading content-heading">
+        <div><span class="section-kicker">BIBLIOTECA DE APRENDIZADO</span><h2 id="content-title">Explore os conteúdos</h2><p class="section-description">Encontre rapidamente o assunto que deseja estudar ou revisar.</p></div>
+        <div class="content-total"><strong id="resultsCount">14</strong><span>módulos disponíveis</span></div>
+      </div>
+
+      <div class="content-controls">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="moduleSearch" type="search" placeholder="Buscar assunto..." autocomplete="off" aria-label="Buscar conteúdo">
+          <kbd>/</kbd>
+        </label>
+        <div class="filter-list" role="group" aria-label="Filtrar por categoria">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter-button" type="button" data-filter="fundamentos" aria-pressed="false">Fundamentos</button>
+          <button class="filter-button" type="button" data-filter="clinico" aria-pressed="false">Emergências clínicas</button>
+          <button class="filter-button" type="button" data-filter="trauma" aria-pressed="false">Trauma</button>
+          <button class="filter-button" type="button" data-filter="especial" aria-pressed="false">Atendimento especial</button>
+        </div>
+      </div>
+
+      <div class="modules-grid" id="modulesGrid">
+        <a class="module-card" data-category="fundamentos" data-search="anatomia humana sistemas corpo" href="Anatomia Humna/index.html">
+          <div class="module-image"><img src="assets/Anatomia.png" alt="" loading="lazy" decoding="async"><span class="module-number">01</span></div>
+          <div class="module-body"><span class="module-category">FUNDAMENTOS</span><h3>Anatomia Humana</h3><p>Conheça os sistemas e estruturas do corpo humano.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="fundamentos" data-search="segurança cena avaliação riscos proteção" href="Segurança de cena/index.html">
+          <div class="module-image"><img src="assets/cena.png" alt="" loading="lazy" decoding="async"><span class="module-number">02</span></div>
+          <div class="module-body"><span class="module-category">FUNDAMENTOS</span><h3>Segurança de Cena</h3><p>Avaliação do ambiente, riscos e proteção da equipe.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="clinico" data-search="engasgo obstrução vias aéreas heimlich" href="Engasgo/index.html">
+          <div class="module-image"><img src="assets/engasgo.png" alt="" loading="lazy" decoding="async"><span class="module-number">03</span></div>
+          <div class="module-body"><span class="module-category">EMERGÊNCIAS CLÍNICAS</span><h3>Engasgo</h3><p>Reconhecimento da obstrução e abordagem inicial.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="clinico" data-search="convulsão crise convulsiva neurologia" href="Convulção/index.html">
+          <div class="module-image"><img src="assets/convulção.png" alt="" loading="lazy" decoding="async"><span class="module-number">04</span></div>
+          <div class="module-body"><span class="module-category">EMERGÊNCIAS CLÍNICAS</span><h3>Convulsão</h3><p>Identificação da crise e cuidados durante o episódio.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="clinico" data-search="parada cardiorrespiratória pcr rcp suporte básico vida" href="PCR/index.html">
+          <div class="module-image"><img src="assets/pcr.png" alt="" loading="lazy" decoding="async"><span class="module-number">05</span></div>
+          <div class="module-body"><span class="module-category">EMERGÊNCIAS CLÍNICAS</span><h3>Parada Cardiorrespiratória</h3><p>Reconhecimento da PCR e suporte básico de vida.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="clinico" data-search="síncope desmaio perda consciência" href="Sincope/index.html">
+          <div class="module-image"><img src="assets/desmaio.png" alt="" loading="lazy" decoding="async"><span class="module-number">06</span></div>
+          <div class="module-body"><span class="module-category">EMERGÊNCIAS CLÍNICAS</span><h3>Síncope e desmaio</h3><p>Entenda as causas e a avaliação inicial do paciente.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="trauma" data-search="trauma avaliação xabcde hemorragia" href="Trauma/index.html">
+          <div class="module-image"><img src="assets/Trauma3.png" alt="" loading="lazy" decoding="async"><span class="module-number">07</span></div>
+          <div class="module-body"><span class="module-category">TRAUMA</span><h3>Trauma</h3><p>Avaliação sistematizada e abordagem do paciente traumatizado.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="fundamentos" data-search="sinais vitais pressão pulso respiração temperatura" href="Sinais Vitais/index.html">
+          <div class="module-image"><img src="assets/vital.png" alt="" loading="lazy" decoding="async"><span class="module-number">08</span></div>
+          <div class="module-body"><span class="module-category">FUNDAMENTOS</span><h3>Sinais Vitais</h3><p>Parâmetros e interpretação dos sinais vitais.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="especial" data-search="gestantes gravidez parto obstetrícia" href="Gestantes/index.html">
+          <div class="module-image"><img src="assets/gestante.png" alt="" loading="lazy" decoding="async"><span class="module-number">09</span></div>
+          <div class="module-body"><span class="module-category">ATENDIMENTO ESPECIAL</span><h3>Gestantes</h3><p>Particularidades do atendimento pré-hospitalar à gestante.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="especial" data-search="múltiplas vítimas triagem start desastre" href="Multiplas vitimas/index.html">
+          <div class="module-image"><img src="assets/start.png" alt="" loading="lazy" decoding="async"><span class="module-number">10</span></div>
+          <div class="module-body"><span class="module-category">ATENDIMENTO ESPECIAL</span><h3>Múltiplas Vítimas</h3><p>Organização da resposta e triagem em incidentes com múltiplas vítimas.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="trauma" data-search="queimados queimadura grandes queimados" href="Queimados/index.html">
+          <div class="module-image"><img src="assets/queimado.png" alt="" loading="lazy" decoding="async"><span class="module-number">11</span></div>
+          <div class="module-body"><span class="module-category">TRAUMA</span><h3>Grandes Queimados</h3><p>Classificação e cuidados iniciais nas queimaduras.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="clinico" data-search="avc ave ait acidente vascular cerebral isquêmico" href="AVC/index.html">
+          <div class="module-image"><img src="assets/AVC.png" alt="" loading="lazy" decoding="async"><span class="module-number">12</span></div>
+          <div class="module-body"><span class="module-category">EMERGÊNCIAS CLÍNICAS</span><h3>AVE / AIT</h3><p>Reconhecimento dos sinais e importância do tempo-resposta.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="trauma" data-search="tce traumatismo cranioencefálico crânio encefálico" href="TCE/index.html">
+          <div class="module-image"><img src="assets/tce.png" alt="" loading="lazy" decoding="async"><span class="module-number">13</span></div>
+          <div class="module-body"><span class="module-category">TRAUMA</span><h3>Traumatismo Cranioencefálico</h3><p>Avaliação e cuidados no trauma craniano.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+        <a class="module-card" data-category="clinico" data-search="oxigênio o2 oxigenoterapia administração oxigênio" href="o2/index.html">
+          <div class="module-image"><img src="assets/o2.png" alt="" loading="lazy" decoding="async"><span class="module-number">14</span></div>
+          <div class="module-body"><span class="module-category">EMERGÊNCIAS CLÍNICAS</span><h3>Administração de O₂</h3><p>Dispositivos e princípios da oferta de oxigênio.</p><span class="module-link">Acessar conteúdo <b aria-hidden="true">↗</b></span></div>
+        </a>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3>Nenhum conteúdo encontrado</h3><p>Tente outro termo ou selecione uma categoria diferente.</p></div>
+    </section>
+
+    <section class="coming-section shell" aria-labelledby="coming-title">
+      <div class="coming-panel"><div><span class="section-kicker">EM DESENVOLVIMENTO</span><h2 id="coming-title">Novos conteúdos estão a caminho.</h2><p>Os próximos módulos previstos para a biblioteca:</p></div><div class="coming-tags"><span>TRM · Trauma Raquimedular</span><span>RMC</span></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><a class="footer-brand" href="./">APH <span>•</span> Centro de Estudos</a><p>Material de apoio didático para o curso de Atendimento Pré-Hospitalar.</p><small>Projeto educacional desenvolvido por Cadu.</small></div>
   </footer>
 
   <script>
-    document.getElementById('btn1').addEventListener('click', function () {
-        window.location.href = 'Estrela/estrela.html';
-    });
-</script>
+    (() => {
+      const search = document.getElementById('moduleSearch');
+      const cards = Array.from(document.querySelectorAll('.module-card'));
+      const filters = Array.from(document.querySelectorAll('.filter-button'));
+      const count = document.getElementById('resultsCount');
+      const empty = document.getElementById('emptyState');
+      const grid = document.getElementById('modulesGrid');
+      let activeFilter = 'all';
 
+      function applyFilters() {
+        const term = search.value.trim().toLocaleLowerCase('pt-BR');
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+          const searchable = (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase('pt-BR');
+          const matchesTerm = !term || searchable.includes(term);
+          const show = matchesCategory && matchesTerm;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        count.textContent = String(visible);
+        empty.hidden = visible !== 0;
+        grid.hidden = visible === 0;
+      }
+
+      search.addEventListener('input', applyFilters);
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeFilter = button.dataset.filter;
+          filters.forEach((item) => {
+            const selected = item === button;
+            item.classList.toggle('is-active', selected);
+            item.setAttribute('aria-pressed', String(selected));
+          });
+          applyFilters();
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          event.preventDefault();
+          search.focus();
+        }
+        if (event.key === 'Escape' && document.activeElement === search) {
+          search.value = '';
+          applyFilters();
+          search.blur();
+        }
+      });
+
+      applyFilters();
+    })();
+  </script>
 </body>
 </html>
