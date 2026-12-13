@@ -245,3 +245,39 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Ícones vetoriais da biblioteca de conteúdos */
+.module-image {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(55, 183, 177, .16), transparent 56%),
+    linear-gradient(145deg, #10283a, #0a1928) !important;
+}
+.module-image::after {
+  background: linear-gradient(transparent, rgba(6,16,27,.2)) !important;
+}
+.module-image .module-icon {
+  display: block;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  overflow: visible;
+  color: #62e4dc;
+  filter: drop-shadow(0 8px 18px rgba(67, 217, 208, .13));
+  transition: transform .28s ease, color .28s ease, filter .28s ease;
+}
+.module-card:hover .module-image .module-icon {
+  transform: translateY(-3px) scale(1.055);
+  color: #a1fff7;
+  filter: drop-shadow(0 10px 22px rgba(67, 217, 208, .25));
+}
+.brand-copy small {
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+@media (max-width: 420px) {
+  .module-image .module-icon { width: 66px; height: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-image .module-icon { transition: none; }
+}
