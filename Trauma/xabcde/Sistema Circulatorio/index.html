@@ -213,6 +213,58 @@
             box-shadow: 0 0 15px #00fff7;
             color: white;
         }
+    
+        /* Ajustes responsivos para telas estreitas */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        main, section, ul, ol, li {
+            min-width: 0;
+        }
+
+        @media (max-width: 600px) {
+            html, body {
+                max-width: 100%;
+                overflow-x: clip;
+            }
+
+            body {
+                padding: 12px;
+                text-indent: 0;
+            }
+
+            main {
+                width: 100%;
+            }
+
+            section {
+                width: 100%;
+                padding: 14px;
+            }
+
+            ul, ol {
+                margin-left: 18px;
+            }
+
+            li.image-item {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 10px;
+            }
+
+            li.image-item img {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                object-fit: contain;
+            }
+        }
+
     </style>
   <link rel="stylesheet" href="../../../shared.css">
 </head>
