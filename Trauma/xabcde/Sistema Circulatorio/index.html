@@ -267,6 +267,54 @@
 
     </style>
   <link rel="stylesheet" href="../../../shared.css">
+
+<style id="mobile-circulatorio-fix">
+  /* Correção final: estas regras vêm depois do shared.css */
+  *, *::before, *::after { box-sizing: border-box !important; }
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  main {
+    width: min(100% - 24px, 900px) !important;
+    max-width: 900px !important;
+    min-width: 0 !important;
+  }
+  section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  ul, ol, li { min-width: 0 !important; max-width: 100% !important; }
+  li.image-item {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    justify-content: stretch !important;
+  }
+  li.image-item img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    object-fit: contain !important;
+    justify-self: stretch !important;
+  }
+  @media (max-width: 640px) {
+    body { padding: 0 10px !important; }
+    header { padding-left: 10px !important; padding-right: 10px !important; }
+    main { width: 100% !important; margin-left: auto !important; margin-right: auto !important; }
+    section { padding: 14px !important; }
+    li.image-item { margin-left: 0 !important; padding-left: 0 !important; }
+    li.image-item img { width: 100% !important; max-width: 100% !important; }
+  }
+</style>
+
 </head>
 <body>
     <header>
