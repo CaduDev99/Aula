@@ -1,0 +1,79 @@
+/* SOTERIS APH — compact and spaced table of contents */
+.aph-toc {
+  position: relative !important;
+  z-index: 3 !important;
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  width: min(1120px, calc(100% - 40px)) !important;
+  margin: 20px auto 28px !important;
+  isolation: isolate;
+}
+.aph-toc summary {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 46px;
+}
+.aph-toc summary::after {
+  content: "⌄";
+  margin-left: auto;
+  color: #87bdbd;
+  font-size: 17px;
+  line-height: 1;
+}
+.aph-toc[open] summary::after { content: "⌃"; }
+.aph-toc + .container,
+.aph-toc + main,
+.aph-toc + .wrapper {
+  position: relative;
+  z-index: 0;
+  clear: both;
+  margin-top: 24px !important;
+}
+.aph-toc nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 7px !important;
+  min-width: 0;
+  max-width: 100%;
+}
+.aph-toc nav a { flex: 0 0 auto; }
+@media (max-width: 720px) {
+  .aph-toc {
+    width: calc(100% - 26px) !important;
+    margin: 14px auto 22px !important;
+  }
+  .aph-toc summary {
+    min-height: 44px;
+    padding: 10px 13px !important;
+    font-size: 10px !important;
+    letter-spacing: .07em !important;
+  }
+  .aph-toc nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 7px !important;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 12px 13px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    touch-action: pan-x pan-y;
+  }
+  .aph-toc nav a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    scroll-snap-align: start;
+    padding: 7px 11px !important;
+    font-size: 10px !important;
+  }
+  .aph-toc + .container,
+  .aph-toc + main,
+  .aph-toc + .wrapper { margin-top: 18px !important; }
+}
