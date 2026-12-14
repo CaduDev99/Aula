@@ -215,6 +215,82 @@
         }
     </style>
   <link rel="stylesheet" href="../../../shared.css?v=soteris-controls-r2">
+
+<style id="circulatorio-mobile-overflow-fix">
+  /* Mantém o conteúdo e as imagens dentro da largura disponível. */
+  body.aph-page,
+  body.aph-page main,
+  body.aph-page main section,
+  body.aph-page main section ul,
+  body.aph-page main section li {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  body.aph-page main section ul {
+    width: 100% !important;
+    padding-left: 20px !important;
+    margin-left: 0 !important;
+  }
+
+  body.aph-page main section li.image-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.aph-page main section li.image-item img {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    object-fit: contain !important;
+    align-self: flex-start !important;
+  }
+
+  @media (max-width: 640px) {
+    html, body.aph-page {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: clip !important;
+    }
+
+    body.aph-page main {
+      width: calc(100% - 26px) !important;
+      max-width: calc(100% - 26px) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    body.aph-page main section {
+      width: 100% !important;
+      padding: 16px !important;
+    }
+
+    body.aph-page main section ul {
+      padding-left: 18px !important;
+    }
+
+    body.aph-page main section li.image-item {
+      padding-right: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    body.aph-page main section li.image-item img {
+      width: auto !important;
+      max-width: 100% !important;
+      height: auto !important;
+    }
+  }
+</style>
 </head>
 <body class="aph-page">
 <div class="aph-sitebar" role="banner"><a class="aph-brand" href="/Aula/" aria-label="SOTERIS APH — página inicial"><img src="/Aula/assets/soteris-emblem.webp" alt=""><span class="aph-brand-copy"><strong>SOTERIS</strong><small>APH</small></span></a><nav class="aph-sitebar-actions" aria-label="Navegação do portal"><a href="/Aula/">Início</a><a href="/Aula/Execicios%20e%20testes/index.html">Exercícios</a></nav></div>
