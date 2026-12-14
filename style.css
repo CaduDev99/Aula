@@ -302,64 +302,55 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 
-/* SOTERIS APH — dual ambient ambulance-siren glow behind the module library */
-.content-section {
+/* SOTERIS APH — red and blue ambient sirens across the full homepage */
+body {
   position: relative;
   isolation: isolate;
-  overflow: clip;
 }
 
-/* Red light: wider and a touch brighter, entering from the right. */
-.content-section::before {
+/* Keep the animated light layer behind every section, not only the module cards. */
+body::before,
+body::after {
   content: "";
-  position: absolute;
+  position: fixed;
   z-index: 0;
-  top: 34%;
-  right: -270px;
-  width: min(82vw, 840px);
-  height: 720px;
+  width: min(78vw, 900px);
+  height: min(88vh, 850px);
   border-radius: 50%;
-  background:
-    radial-gradient(ellipse at center,
-      rgba(255, 45, 58, .29) 0%,
-      rgba(242, 38, 53, .19) 31%,
-      rgba(208, 31, 48, .095) 54%,
-      rgba(165, 25, 39, .035) 69%,
-      transparent 80%);
-  filter: blur(38px);
-  opacity: .70;
   pointer-events: none;
+  filter: blur(48px);
   transform: translate3d(0, 0, 0) scale(.94);
   transform-origin: center;
   animation: soteris-siren-glow 9.5s ease-in-out infinite;
 }
 
-/* Blue light: opposite side, slightly lower, with the same slow pulse. */
-.content-section::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 53%;
-  left: -265px;
-  width: min(70vw, 720px);
-  height: 650px;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at center,
-      rgba(31, 135, 255, .27) 0%,
-      rgba(23, 108, 226, .17) 31%,
-      rgba(17, 79, 184, .085) 54%,
-      rgba(12, 54, 135, .03) 69%,
-      transparent 80%);
-  filter: blur(40px);
-  opacity: .64;
-  pointer-events: none;
-  transform: translate3d(0, 0, 0) scale(.94);
-  transform-origin: center;
-  animation: soteris-siren-glow 9.5s ease-in-out -4.75s infinite;
+body::before {
+  top: 8vh;
+  right: -24vw;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 45, 58, .27) 0%,
+    rgba(242, 38, 53, .17) 31%,
+    rgba(208, 31, 48, .085) 54%,
+    rgba(165, 25, 39, .03) 69%,
+    transparent 80%);
+  opacity: .70;
 }
 
-.content-section > * {
+body::after {
+  top: 34vh;
+  left: -24vw;
+  background: radial-gradient(ellipse at center,
+    rgba(31, 135, 255, .25) 0%,
+    rgba(23, 108, 226, .16) 31%,
+    rgba(17, 79, 184, .08) 54%,
+    rgba(12, 54, 135, .03) 69%,
+    transparent 80%);
+  opacity: .64;
+  animation-delay: -4.75s;
+}
+
+/* Page sections and their contents stay above the ambient light. */
+body > * {
   position: relative;
   z-index: 1;
 }
@@ -376,25 +367,25 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 @media (max-width: 720px) {
-  .content-section::before {
-    top: 34%;
-    right: -54%;
-    width: 116vw;
-    height: 580px;
-    filter: blur(34px);
+  body::before,
+  body::after {
+    width: 118vw;
+    height: 72vh;
+    filter: blur(38px);
   }
-  .content-section::after {
-    top: 54%;
-    left: -57%;
-    width: 112vw;
-    height: 530px;
-    filter: blur(34px);
+  body::before {
+    top: 10vh;
+    right: -58vw;
+  }
+  body::after {
+    top: 38vh;
+    left: -60vw;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .content-section::before,
-  .content-section::after {
+  body::before,
+  body::after {
     animation: none;
     opacity: .68;
     transform: none;
