@@ -23,13 +23,49 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:#7892a4;font-size:1
 @media(max-width:520px){.shell{width:calc(100% - 24px)}.hero{padding-top:32px}.visual-card{padding:10px}.figure-wrap{min-height:370px}svg#bodyMap{height:370px}.systems{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.system-btn{min-height:58px;padding:9px}.detail-card{padding:18px}.head{min-height:62px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .toolbar input[type=search]{flex:1;min-width:220px;max-width:360px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#091a29;color:var(--text);font:inherit;font-size:12px}.search-results{display:flex;flex-wrap:wrap;gap:7px;margin:-6px 0 16px}.search-results:empty{display:none}.search-result{border:1px solid rgba(67,217,208,.3);background:rgba(67,217,208,.08);color:#b8f4ef;border-radius:9px;padding:7px 10px;font:inherit;font-size:11px;cursor:pointer}.systems{grid-template-columns:repeat(4,minmax(0,1fr))}.detail-item span{line-height:1.6}.references ul{padding-left:20px;font-size:12px}.references li{margin:8px 0}.references a{color:#8ce8e0}@media(max-width:850px){.systems{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.systems{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar input[type=search]{max-width:none;width:100%}}
+
+/* Ajustes de identidade visual, navegação e legibilidade */
+.site-header{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(174,205,226,.12);background:rgba(5,14,25,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.header-inner{width:min(1240px,calc(100% - 48px));min-height:76px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex:0 0 auto;text-decoration:none;letter-spacing:normal}
+.brand-mark{display:grid;flex:0 0 56px;width:56px;height:46px;place-items:center}
+.brand-logo{display:block;width:56px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 9px rgba(67,217,208,.12))}
+.brand-copy{display:flex;flex-direction:column;line-height:1.12}
+.brand-copy strong{color:#edf5fb;font-size:17px;font-weight:800;letter-spacing:.14em}
+.brand-copy small{margin-top:4px;color:#8fa8bb;font-size:9px;font-weight:800;letter-spacing:.24em}
+.header-cta{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;border:1px solid rgba(67,217,208,.34);border-radius:10px;background:rgba(67,217,208,.1);color:#aaf6f0;text-decoration:none;font-size:13px;font-weight:750;transition:background .18s ease,transform .18s ease}
+.header-cta:hover{background:rgba(67,217,208,.17);color:#d8fffb;transform:translateY(-1px)}
+body{font-size:16px;line-height:1.7}
+.hero p{font-size:16px;line-height:1.8}
+.eyebrow{font-size:11px}
+.toolbar{align-items:center;gap:11px}
+.aph-toggle{font-size:14px}
+.toolbar input[type=search]{font-size:15px;min-height:44px}
+.pill,.system-btn,.view-btn{font-size:14px}
+.system-btn b{font-size:13px}
+.system-btn small{font-size:11px}
+.visual-top strong{font-size:14px}
+.view-btn{font-size:13px}
+.figure-caption{font-size:12px}
+.detail-card p{font-size:15px;line-height:1.75}
+.detail-item strong{font-size:13px}
+.detail-item span{font-size:14px;line-height:1.7}
+.hint{font-size:13px;line-height:1.7}
+.aph-toggle input{width:18px;height:18px}
+.search-result{font-size:13px;padding:8px 11px}
+.intro-card p{font-size:14px;line-height:1.75}
+.intro-card h2{font-size:20px}
+.references ul{font-size:14px;line-height:1.7}
+footer{font-size:12px}
+@media(max-width:520px){.header-inner{width:calc(100% - 24px);min-height:68px;gap:10px}.brand-mark,.brand-logo{width:46px;height:40px}.brand-mark{flex-basis:46px}.brand-copy strong{font-size:15px}.header-cta{font-size:12px;padding:9px 11px}.toolbar input[type=search]{min-width:100%;max-width:none}.aph-toggle{width:100%}}
+
 </style>
 </head>
 <body>
-<header><div class="shell head"><a class="brand" href="../">SOTERIS <span>APH</span></a><a class="back" href="../">← Voltar ao centro de estudos</a></div></header>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../" aria-label="SOTERIS APH — página inicial"><span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="../assets/soteris-emblem.webp" alt=""></span><span class="brand-copy"><strong>SOTERIS</strong><small>APH</small></span></a><a class="header-cta" href="../">← Voltar ao centro de estudos</a></div></header>
 <main class="shell">
 <section class="hero"><div class="eyebrow">RECURSO DE APRENDIZAGEM • ANATOMIA HUMANA</div><h1>Atlas Anatômico <span style="color:var(--accent)">Interativo</span></h1><p>Explore os principais sistemas do corpo humano, selecione estruturas e consulte resumos de localização, função e relação com o Atendimento Pré-Hospitalar.</p></section>
-<div class="toolbar"><label class="aph-toggle"><input id="aphMode" type="checkbox"> Exibir referências anatômicas para APH</label><label for="structureSearch">Buscar estrutura</label><input id="structureSearch" type="search" placeholder="Buscar por órgão, osso ou região..."><button class="pill" id="clearSearch" type="button">Limpar</button></div><div id="searchResults" class="search-results" aria-live="polite"></div>
+<div class="toolbar"><label class="aph-toggle"><input id="aphMode" type="checkbox"> Exibir referências anatômicas para APH</label><input id="structureSearch" type="search" placeholder="Buscar por órgão, osso ou região..."><button class="pill" id="clearSearch" type="button">Limpar</button></div><div id="searchResults" class="search-results" aria-live="polite"></div>
 <nav class="systems" aria-label="Sistemas do corpo humano">
 <button class="system-btn" data-system="skeletal" aria-pressed="true"><b>Esquelético</b><small>Ossos e articulações</small></button>
 <button class="system-btn" data-system="muscular" aria-pressed="false"><b>Muscular</b><small>Músculos e movimento</small></button>
