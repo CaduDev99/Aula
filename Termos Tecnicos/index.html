@@ -150,9 +150,10 @@
       width: 600px;
     }
   </style>
-  <link rel="stylesheet" href="../shared.css?v=soteris-20261213">
+  <link rel="stylesheet" href="../shared.css?v=soteris-unified-20261214">
 </head>
-<body>
+<body class="aph-page">
+<div class="aph-sitebar" role="banner"><a class="aph-brand" href="/Aula/" aria-label="SOTERIS APH — página inicial"><img src="/Aula/assets/soteris-emblem.svg" alt=""><span class="aph-brand-copy"><strong>SOTERIS</strong><small>APH</small></span></a><nav class="aph-sitebar-actions" aria-label="Navegação do portal"><a href="/Aula/">Início</a><a href="/Aula/Execicios%20e%20testes/index.html">Exercícios</a></nav></div>
   <header>
     <h1>Termos Técnicos mais Utilizados</h1>
   </header>
@@ -255,6 +256,42 @@
     }
   }
 })();
+</script>
+<script>
+document.body.classList.add("aph-page");
+document.querySelectorAll("a,button").forEach(function(el){
+ if(!(el.textContent||"").trim().toLocaleLowerCase("pt-BR").includes("voltar"))return;
+ el.classList.add("aph-return-button");
+ var p=el.parentElement;if(p&&p.tagName==="DIV")p.classList.add("aph-return-wrap");
+ var o=p&&p.parentElement;
+ if(o&&o.tagName==="DIV"&&["btn","button-container","button-container1"].some(function(c){return o.classList.contains(c)}))o.classList.add("aph-return-wrap");
+});
+var root=document.querySelector("main,.container");
+if(root&&Array.from(root.children).filter(function(x){return x.tagName==="H2"}).length>=2){
+ var node=root.firstElementChild;
+ while(node){
+  if(node.tagName!=="H2"){node=node.nextElementSibling;continue}
+  var card=document.createElement("section");card.className="aph-topic-card";root.insertBefore(card,node);
+  while(node){
+   if(node.tagName==="H2"&&card.children.length>0)break;
+   if(node.matches(".aph-return-wrap,.voltar-inicio,.voltar-container,.btndiv,.divbtn,footer"))break;
+   var next=node.nextElementSibling;card.appendChild(node);node=next;
+  }
+ }
+}
+var scope=document.querySelector("main,.container,.wrapper")||document.body;
+var heads=Array.from(scope.querySelectorAll("h2"));
+if(heads.length<3)heads=Array.from(scope.querySelectorAll(".cards h3,section h3"));
+heads=heads.filter(function(h){return h.textContent.trim()});
+if(heads.length>=3&&!document.querySelector(".aph-toc")){
+ var toc=document.createElement("details");toc.className="aph-toc";
+ var sum=document.createElement("summary");sum.textContent="NESTA PÁGINA · IR DIRETO AO ASSUNTO";
+ var nav=document.createElement("nav");
+ heads.forEach(function(h,i){if(!h.id)h.id="soteris-secao-"+(i+1);var a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent.trim();nav.appendChild(a)});
+ toc.appendChild(sum);toc.appendChild(nav);
+ var header=document.querySelector("body > header")||document.querySelector("header");
+ if(header)header.insertAdjacentElement("afterend",toc);else scope.insertAdjacentElement("afterbegin",toc);
+}
 </script>
 </body>
 </html>
