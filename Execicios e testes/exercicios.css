@@ -105,7 +105,6 @@ body.aph-page {
   text-align: center;
 }
 .btn-start, .btn-next, .btn-submit, .btn-voltar, .btn-restart {
-  display: inline-flex !important;
   align-items: center;
   justify-content: center;
   gap: 12px;
@@ -246,7 +245,6 @@ body.aph-page {
   gap: 10px !important;
   margin: 22px 0 0 !important;
 }
-.btn-voltar, .btn-restart { display: inline-flex !important; }
 .exercise-footer {
   margin: 0 !important;
   padding: 23px 18px !important;
