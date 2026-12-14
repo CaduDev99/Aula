@@ -1,0 +1,275 @@
+/* SOTERIS APH — página de exercícios */
+:root {
+  color-scheme: dark;
+  --exercise-bg: #071321;
+  --exercise-panel: #0d2032;
+  --exercise-panel-2: #10283c;
+  --exercise-line: rgba(157, 190, 211, .15);
+  --exercise-text: #edf5fa;
+  --exercise-muted: #9bb0c1;
+  --exercise-cyan: #48d7d0;
+}
+body.aph-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 126, 151, .16), transparent 42rem),
+    linear-gradient(180deg, #081625 0%, #071321 58%, #050e19 100%) !important;
+  color: var(--exercise-text);
+}
+.exercise-hero {
+  width: min(1120px, calc(100% - 40px));
+  margin: 34px auto 22px !important;
+  padding: clamp(30px, 5vw, 54px) 28px !important;
+  border: 1px solid var(--exercise-line) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(72,215,208,.13), transparent 18rem),
+    linear-gradient(135deg, rgba(17,48,69,.96), rgba(9,25,41,.98)) !important;
+  text-align: left !important;
+  box-shadow: 0 22px 55px rgba(0,0,0,.2);
+}
+.exercise-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--exercise-cyan);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .19em;
+}
+.exercise-hero h1 {
+  margin: 0 !important;
+  color: #f1f7fb !important;
+  font-size: clamp(32px, 5vw, 48px) !important;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  text-shadow: none !important;
+}
+.exercise-hero p {
+  max-width: 650px;
+  margin: 13px 0 0 !important;
+  color: #a9bdcb !important;
+  font-size: 14px;
+  line-height: 1.75;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+.exercise-main {
+  display: block !important;
+  width: min(900px, calc(100% - 40px)) !important;
+  max-width: 900px !important;
+  margin: 0 auto 54px !important;
+  padding: clamp(22px, 4vw, 38px) !important;
+  border: 1px solid var(--exercise-line) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(150deg, rgba(14,34,52,.97), rgba(8,23,38,.98)) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.2) !important;
+}
+.exercise-main .intro {
+  margin: 0 !important;
+  padding: 0 0 22px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.exercise-main .intro p {
+  margin: 0 !important;
+  color: var(--exercise-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.75;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+.exercise-main .hr1,
+.exercise-main .hr2 {
+  height: 1px;
+  margin: 0 0 24px !important;
+  border: 0 !important;
+  background: linear-gradient(90deg, rgba(72,215,208,.5), rgba(157,190,211,.12), transparent);
+  box-shadow: none !important;
+}
+#start-screen {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 28px 18px;
+  border: 1px solid var(--exercise-line);
+  border-radius: 15px;
+  background: rgba(255,255,255,.025);
+}
+#start-screen::before {
+  content: "PRONTO PARA TESTAR SEUS CONHECIMENTOS?";
+  color: #8da8b9;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-align: center;
+}
+.btn-start, .btn-next, .btn-submit, .btn-voltar, .btn-restart {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  margin: 0 !important;
+  padding: 0 23px !important;
+  border: 1px solid rgba(72,215,208,.32) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(115deg, #138eaa, #20b4b4) !important;
+  color: #f5ffff !important;
+  box-shadow: 0 7px 20px rgba(18,165,180,.16) !important;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  text-shadow: none !important;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.btn-start:hover, .btn-next:hover, .btn-submit:hover, .btn-voltar:hover, .btn-restart:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 25px rgba(18,165,180,.22) !important;
+}
+#quiz-container {
+  margin: 0 !important;
+  padding: clamp(18px, 3vw, 28px) !important;
+  border: 1px solid var(--exercise-line) !important;
+  border-radius: 16px !important;
+  background: rgba(4,15,27,.42) !important;
+}
+.question { margin: 0 0 22px !important; }
+.question h3 {
+  margin: 0 !important;
+  color: #f0f7fb !important;
+  font-size: clamp(17px, 2.6vw, 21px) !important;
+  font-weight: 750;
+  line-height: 1.55;
+  text-shadow: none !important;
+}
+.options { display: grid !important; gap: 10px !important; }
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  margin: 0 !important;
+  padding: 14px 17px 14px 48px !important;
+  border: 1px solid var(--exercise-line) !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.035) !important;
+  color: #c8d7e1 !important;
+  font-size: 13px;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.option::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(169,196,213,.45);
+  border-radius: 50%;
+  background: rgba(255,255,255,.025);
+}
+.option:hover {
+  transform: translateX(2px);
+  border-color: rgba(72,215,208,.42) !important;
+  background: rgba(72,215,208,.07) !important;
+}
+.option.selected {
+  border-color: rgba(72,215,208,.72) !important;
+  background: rgba(72,215,208,.12) !important;
+  color: #eafffd !important;
+}
+.option.selected::before {
+  border: 5px solid var(--exercise-cyan);
+  background: #0c2635;
+}
+#next, #submit { margin: 22px 0 0 auto !important; }
+#result {
+  margin: 0 !important;
+  padding: clamp(20px, 4vw, 32px) !important;
+  border: 1px solid var(--exercise-line) !important;
+  border-radius: 16px !important;
+  background: rgba(4,15,27,.48) !important;
+  color: var(--exercise-text);
+  text-align: left !important;
+}
+#result h2 {
+  margin: 0 0 12px !important;
+  color: var(--exercise-cyan) !important;
+  font-size: 25px !important;
+  text-shadow: none !important;
+}
+#result > p {
+  margin: 0 0 20px !important;
+  color: #c1d2dd !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+#result h3 {
+  margin: 20px 0 14px !important;
+  color: #eaf4f8 !important;
+  font-size: 17px !important;
+  text-shadow: none !important;
+}
+#result h4 {
+  margin: 0 0 12px !important;
+  color: #f1c2c6 !important;
+  font-size: 13px !important;
+  line-height: 1.6;
+  text-shadow: none !important;
+}
+#result .hr2 { margin: 20px 0 !important; }
+#result .review-container > div {
+  margin: 0 0 12px !important;
+  padding: 17px !important;
+  border: 1px solid rgba(244,100,112,.25) !important;
+  border-radius: 12px !important;
+  background: rgba(111,38,51,.16) !important;
+}
+#result .review-container p {
+  margin: 7px 0 0 !important;
+  color: #bdcbd5 !important;
+  font-size: 12px;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+.ovace { color: #7ce6b0 !important; text-shadow: none !important; }
+.sinais { color: #ff929c !important; text-shadow: none !important; }
+.voltar-inicio {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin: 22px 0 0 !important;
+}
+.btn-voltar, .btn-restart { display: inline-flex !important; }
+.exercise-footer {
+  margin: 0 !important;
+  padding: 23px 18px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--exercise-line) !important;
+  background: rgba(3,10,18,.62) !important;
+}
+.exercise-footer p {
+  margin: 0 !important;
+  color: #8299a9 !important;
+  font-size: 10px !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+}
+@media (max-width: 720px) {
+  .exercise-hero { width: calc(100% - 26px); margin-top: 20px !important; padding: 28px 20px !important; border-radius: 17px !important; }
+  .exercise-main { width: calc(100% - 26px) !important; margin-bottom: 34px !important; padding: 18px !important; border-radius: 16px !important; }
+  #quiz-container, #result { padding: 16px !important; }
+  .option { padding: 13px 13px 13px 42px !important; font-size: 12px; }
+  .option::before { left: 14px; }
+  .voltar-inicio { flex-direction: column; }
+  .voltar-inicio a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .option, .btn-start, .btn-next, .btn-submit, .btn-voltar, .btn-restart { transition: none !important; }
+}
