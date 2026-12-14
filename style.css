@@ -155,6 +155,12 @@ a { color: inherit; }
 .coming-panel p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
 .coming-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .coming-tags span { padding: 9px 12px; border: 1px solid rgba(67,217,208,.2); border-radius: 8px; background: rgba(67,217,208,.06); color: #a8dcd8; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.coming-panel { align-items: stretch; flex-direction: column; }
+.coming-roadmap { display: grid; gap: 22px; }
+.roadmap-group { display: grid; gap: 10px; }
+.roadmap-group h3 { margin: 0; color: #d7e9f2; font-size: 12px; letter-spacing: .04em; }
+.roadmap-note { max-width: 850px; padding-top: 13px; border-top: 1px solid rgba(67,217,208,.13); line-height: 1.6; }
+
 
 .site-footer { border-top: 1px solid var(--line); background: rgba(3,10,18,.58); }
 .footer-inner { display: flex; width: min(1160px, calc(100% - 48px)); min-height: 112px; margin: 0 auto; align-items: center; justify-content: space-between; gap: 18px; }
