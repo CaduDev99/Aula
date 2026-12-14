@@ -179,7 +179,7 @@ button:not(.plain-button) {
 }
 button:not(.plain-button):hover { filter:brightness(1.08); transform:translateY(-1px); }
 a.aph-return-button {
-  display:inline-flex !important; align-items:center; justify-content:center;
+  display:flex !important; align-items:center; justify-content:center;
   width:max-content !important; min-width:132px; min-height:44px;
   margin:0 auto !important; padding:10px 24px !important;
   border:1px solid rgba(72,215,208,.24) !important;
@@ -258,4 +258,36 @@ input,select,textarea { max-width:100%; padding:10px 12px; border:1px solid var(
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+/* Back links that sit directly inside the lesson container must not turn
+   the entire lesson container into a flex row. */
+.aph-return-wrap.container,
+.aph-return-wrap.main,
+.aph-return-wrap.wrapper {
+  display:block !important;
+  width:min(1120px,calc(100% - 40px)) !important;
+  max-width:1120px !important;
+  min-height:0 !important;
+  margin:0 auto 44px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.aph-return-wrap.container > .aph-return-button,
+.aph-return-wrap.main > .aph-return-button,
+.aph-return-wrap.wrapper > .aph-return-button {
+  display:flex !important;
+  width:max-content !important;
+  margin:25px auto 32px !important;
+}
+@media (max-width:720px) {
+  .aph-return-wrap.container,
+  .aph-return-wrap.main,
+  .aph-return-wrap.wrapper {
+    width:calc(100% - 26px) !important;
+    margin:0 auto 30px !important;
+  }
 }
