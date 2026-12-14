@@ -282,6 +282,15 @@ body.aph-page {
   line-height: 1.2;
   text-align: center;
 }
-#next, #submit { display: flex; margin-left: auto !important; margin-right: auto !important; }
+/* Centraliza os botões independentemente do alinhamento herdado do container */
+#next, #submit {
+  position: relative !important;
+  left: 50% !important;
+  translate: -50% 0;
+  display: flex !important;
+  float: none !important;
+  width: fit-content !important;
+  margin: 22px 0 0 !important;
+}
 .voltar-inicio { align-items: center !important; }
 .voltar-inicio a { align-self: center; }
