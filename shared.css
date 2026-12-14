@@ -587,3 +587,70 @@ nav.aph-sitebar-actions > .aph-header-back:hover {
   .company-card,.instructor-profile { padding:17px !important; }
   .instructor-sections { grid-template-columns:1fr; }
 }
+
+/* Centered content alignment refinements */
+.aph-page-heading-centered {
+  display:flex !important;
+  flex-direction:column;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+.aph-page-heading-centered h1 { width:100%; text-align:center !important; }
+.syncope-page { max-width:none !important; width:100% !important; }
+.syncope-main {
+  display:block !important;
+  width:min(1080px,calc(100% - 40px)) !important;
+  max-width:1080px !important;
+  margin:0 auto 48px !important;
+  padding:0 !important;
+}
+.syncope-main > .aph-page-heading {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center !important;
+}
+.syncope-main > .aph-page-heading h1 { text-align:center !important; }
+.syncope-main > section { width:100% !important; margin:0 0 18px !important; }
+.star-life-page { width:100% !important; max-width:none !important; }
+.star-life-main {
+  display:block !important;
+  width:min(1000px,calc(100% - 40px)) !important;
+  max-width:1000px !important;
+  margin:0 auto 48px !important;
+  padding:0 !important;
+}
+.star-life-main > .aph-page-heading { margin-bottom:22px !important; }
+.star-life-emblem {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  margin:0 auto 24px !important;
+  padding:20px !important;
+  border:1px solid var(--aph-line) !important;
+  border-radius:18px !important;
+  background:linear-gradient(145deg,rgba(16,39,60,.72),rgba(9,25,41,.9)) !important;
+}
+.star-life-emblem img {
+  display:block;
+  width:min(100%,500px) !important;
+  max-width:500px !important;
+  max-height:380px;
+  margin:0 auto !important;
+  border-radius:0 !important;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.2));
+}
+.star-life-section { margin:0 0 18px !important; }
+.star-life-section h2 { margin-top:0 !important; }
+.star-life-section ol { display:grid; gap:8px; padding-left:24px !important; }
+.star-life-section li { padding-left:5px; }
+.star-life-main .back-button { display:none !important; }
+@media(max-width:720px) {
+  .syncope-main,.star-life-main { width:calc(100% - 26px) !important; }
+  .star-life-emblem { padding:12px !important; }
+  .star-life-emblem img { max-height:280px; }
+}
