@@ -300,3 +300,63 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     right: -8px;
   }
 }
+
+
+/* SOTERIS APH — soft ambulance-siren ambient glow behind the module library */
+.content-section {
+  position: relative;
+  isolation: isolate;
+}
+.content-section::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 43%;
+  right: -245px;
+  width: min(68vw, 690px);
+  height: 620px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(255, 43, 56, .23) 0%,
+      rgba(242, 38, 53, .15) 31%,
+      rgba(208, 31, 48, .075) 53%,
+      rgba(165, 25, 39, .025) 67%,
+      transparent 78%);
+  filter: blur(34px);
+  opacity: .62;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(.94);
+  transform-origin: center;
+  animation: soteris-siren-glow 9.5s ease-in-out infinite;
+}
+.content-section > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes soteris-siren-glow {
+  0%, 100% {
+    opacity: .48;
+    transform: translate3d(0, 0, 0) scale(.94);
+  }
+  50% {
+    opacity: .88;
+    transform: translate3d(-12px, 0, 0) scale(1.07);
+  }
+}
+@media (max-width: 720px) {
+  .content-section::before {
+    top: 43%;
+    right: -48%;
+    width: 96vw;
+    height: 500px;
+    filter: blur(30px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-section::before {
+    animation: none;
+    opacity: .66;
+    transform: none;
+  }
+}
