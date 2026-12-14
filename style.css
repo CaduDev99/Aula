@@ -302,31 +302,32 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 
-/* SOTERIS APH — red and blue ambient sirens across the full homepage */
-body {
+/* SOTERIS APH — ambient red/blue sirens anchored to the module section */
+.content-section {
   position: relative;
   isolation: isolate;
+  overflow: visible;
 }
 
-/* Keep the animated light layer behind every section, not only the module cards. */
-body::before,
-body::after {
+/* The glow spans beyond the card column, but travels with this section on scroll. */
+.content-section::before,
+.content-section::after {
   content: "";
-  position: fixed;
-  z-index: 0;
-  width: min(78vw, 900px);
-  height: min(88vh, 850px);
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  width: min(112vw, 1500px);
+  height: 720px;
   border-radius: 50%;
   pointer-events: none;
   filter: blur(48px);
-  transform: translate3d(0, 0, 0) scale(.94);
+  transform: translate3d(-50%, 0, 0) scale(.94);
   transform-origin: center;
   animation: soteris-siren-glow 9.5s ease-in-out infinite;
 }
 
-body::before {
-  top: 8vh;
-  right: -24vw;
+.content-section::before {
+  top: 20%;
   background: radial-gradient(ellipse at center,
     rgba(255, 45, 58, .27) 0%,
     rgba(242, 38, 53, .17) 31%,
@@ -336,9 +337,8 @@ body::before {
   opacity: .70;
 }
 
-body::after {
-  top: 34vh;
-  left: -24vw;
+.content-section::after {
+  top: 43%;
   background: radial-gradient(ellipse at center,
     rgba(31, 135, 255, .25) 0%,
     rgba(23, 108, 226, .16) 31%,
@@ -349,8 +349,7 @@ body::after {
   animation-delay: -4.75s;
 }
 
-/* Page sections and their contents stay above the ambient light. */
-body > * {
+.content-section > * {
   position: relative;
   z-index: 1;
 }
@@ -358,36 +357,30 @@ body > * {
 @keyframes soteris-siren-glow {
   0%, 100% {
     opacity: .48;
-    transform: translate3d(0, 0, 0) scale(.94);
+    transform: translate3d(-50%, 0, 0) scale(.94);
   }
   50% {
     opacity: .90;
-    transform: translate3d(-12px, 0, 0) scale(1.07);
+    transform: translate3d(calc(-50% - 12px), 0, 0) scale(1.07);
   }
 }
 
 @media (max-width: 720px) {
-  body::before,
-  body::after {
-    width: 118vw;
-    height: 72vh;
+  .content-section::before,
+  .content-section::after {
+    width: 150vw;
+    height: 570px;
     filter: blur(38px);
   }
-  body::before {
-    top: 10vh;
-    right: -58vw;
-  }
-  body::after {
-    top: 38vh;
-    left: -60vw;
-  }
+  .content-section::before { top: 17%; }
+  .content-section::after { top: 41%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
+  .content-section::before,
+  .content-section::after {
     animation: none;
     opacity: .68;
-    transform: none;
+    transform: translateX(-50%);
   }
 }
