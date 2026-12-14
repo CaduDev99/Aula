@@ -178,5 +178,27 @@
     </div>
   </main>
 
+<script>
+(function(){
+  var root=document.querySelector("main,.container");
+  if(!root)return;
+  var direct=Array.from(root.children);
+  if(direct.filter(function(el){return el.tagName==="H2"}).length<2)return;
+  var node=root.firstElementChild;
+  while(node){
+    if(node.tagName!=="H2"){node=node.nextElementSibling;continue;}
+    var card=document.createElement("section");
+    card.className="aph-topic-card";
+    root.insertBefore(card,node);
+    while(node){
+      if(node!==card&&node.tagName==="H2")break;
+      if(node.matches(".aph-return-wrap,.voltar-inicio,.voltar-container,.btndiv,.divbtn,footer"))break;
+      var next=node.nextElementSibling;
+      card.appendChild(node);
+      node=next;
+    }
+  }
+})();
+</script>
 </body>
 </html>

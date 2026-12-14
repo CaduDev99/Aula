@@ -60,7 +60,7 @@ a { color: inherit; }
   margin: 0 auto; display: flex; align-items: center; gap: 34px;
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex: 0 0 auto; }
-.brand-mark { display: grid; flex: 0 0 56px; width: 56px; height: 46px; place-items: center; border: 0; border-radius: 0; background: transparent; }
+.brand-mark { display:grid; flex:0 0 56px; width:56px; height:46px; place-items:center; border:0; border-radius:0; background:transparent; }
 .brand-logo { display: block; width: 56px; height: 46px; object-fit: contain; filter: drop-shadow(0 3px 9px rgba(67,217,208,.12)); }
 
 .brand-copy { display: flex; flex-direction: column; line-height: 1.12; }

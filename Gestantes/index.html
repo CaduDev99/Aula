@@ -189,9 +189,10 @@
       }
     }
     </style>
-  <link rel="stylesheet" href="../shared.css?v=soteris-20261213">
+  <link rel="stylesheet" href="../shared.css?v=soteris-unified-20261214">
 </head>
-<body>
+<body class="aph-page">
+<div class="aph-sitebar" role="banner"><a class="aph-brand" href="/Aula/" aria-label="SOTERIS APH — página inicial"><img src="/Aula/assets/soteris-emblem.svg" alt=""><span class="aph-brand-copy"><strong>SOTERIS</strong><small>APH</small></span></a><nav class="aph-sitebar-actions" aria-label="Navegação do portal"><a href="/Aula/">Início</a><a href="/Aula/Execicios%20e%20testes/index.html">Exercícios</a></nav></div>
     <header>
         <h1>Gestantes no APH: Guia Completo</h1>
         <p>Entenda o atendimento pré-hospitalar para gestantes em emergências</p>
@@ -335,5 +336,34 @@
         <p>&copy; 2025 - Guia de Gestantes no APH. Todos os direitos reservados.</p>
         <p>Referências: <a href="https://www.saude.df.gov.br/documents/37101/0/Protocolo+de+Atendimento+a+Urg%C3%AAncias+e+Emerg%C3%AAncias+Obst%C3%A9tricas+pr%C3%A9-hospitalares+do+SAMU-DF+%281%29.pdf/fbddd7b0-1533-4cc5-2540-411bf5224d1e?t=1730998389962" style="color: #FFFFFF;">Protocolo SAMU-DF</a>, <a href="https://fphc.rcsed.ac.uk/media/3600/pregnancy_obstetric_complications_consensus_statement.pdf" style="color: #FFFFFF;">Consensus FPHC</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK525996/" style="color: #FFFFFF;">NCBI StatPearls</a>, <a href="https://www.emra.org/emresident/article/pregnant-trauma-patient" style="color: #FFFFFF;">EMRA</a></p>
     </footer>
+<script>
+document.body.classList.add("aph-page");
+document.querySelectorAll("a,button").forEach(function(el){
+  if(!(el.textContent||"").trim().toLocaleLowerCase("pt-BR").includes("voltar")) return;
+  el.classList.add("aph-return-button");
+  var p=el.parentElement;
+  if(p&&p.tagName==="DIV") p.classList.add("aph-return-wrap");
+  var outer=p&&p.parentElement;
+  if(outer&&outer.tagName==="DIV"&&["btn","button-container","button-container1"].some(function(c){return outer.classList.contains(c)})) outer.classList.add("aph-return-wrap");
+});
+var scope=document.querySelector("main,.container,.wrapper")||document.body;
+var headings=Array.from(scope.querySelectorAll("h2"));
+if(headings.length<3) headings=Array.from(scope.querySelectorAll(".cards h3,section h3"));
+headings=headings.filter(function(h){return h.textContent.trim()});
+if(headings.length>=3&&!document.querySelector(".aph-toc")){
+  var toc=document.createElement("details"); toc.className="aph-toc";
+  var summary=document.createElement("summary"); summary.textContent="NESTA PÁGINA · IR DIRETO AO ASSUNTO";
+  var nav=document.createElement("nav");
+  headings.forEach(function(h,i){
+    if(!h.id) h.id="soteris-secao-"+(i+1);
+    var a=document.createElement("a"); a.href="#"+h.id; a.textContent=h.textContent.trim();
+    nav.appendChild(a);
+  });
+  toc.appendChild(summary); toc.appendChild(nav);
+  var pageHeader=document.querySelector("body > header")||document.querySelector("header");
+  if(pageHeader&&pageHeader.parentElement) pageHeader.insertAdjacentElement("afterend",toc);
+  else scope.insertAdjacentElement("afterbegin",toc);
+}
+</script>
 </body>
 </html>

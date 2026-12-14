@@ -136,9 +136,10 @@
     }
 
     </style>
-  <link rel="stylesheet" href="../shared.css?v=soteris-20261213">
+  <link rel="stylesheet" href="../shared.css?v=soteris-unified-20261214">
 </head>
-<body>
+<body class="aph-page">
+<div class="aph-sitebar" role="banner"><a class="aph-brand" href="/Aula/" aria-label="SOTERIS APH — página inicial"><img src="/Aula/assets/soteris-emblem.svg" alt=""><span class="aph-brand-copy"><strong>SOTERIS</strong><small>APH</small></span></a><nav class="aph-sitebar-actions" aria-label="Navegação do portal"><a href="/Aula/">Início</a><a href="/Aula/Execicios%20e%20testes/index.html">Exercícios</a></nav></div>
     <div>
         <img src="../assets/e4900a25-8c89-48c8-86a4-2c6aa1b31472.png" alt="Estrela da Vida">
     </div>
@@ -165,5 +166,34 @@
     <div class="back-button">
     <a href="../index.html" class="button-link">Voltar</a>
 </div>
+<script>
+document.body.classList.add("aph-page");
+document.querySelectorAll("a,button").forEach(function(el){
+  if(!(el.textContent||"").trim().toLocaleLowerCase("pt-BR").includes("voltar")) return;
+  el.classList.add("aph-return-button");
+  var p=el.parentElement;
+  if(p&&p.tagName==="DIV") p.classList.add("aph-return-wrap");
+  var outer=p&&p.parentElement;
+  if(outer&&outer.tagName==="DIV"&&["btn","button-container","button-container1"].some(function(c){return outer.classList.contains(c)})) outer.classList.add("aph-return-wrap");
+});
+var scope=document.querySelector("main,.container,.wrapper")||document.body;
+var headings=Array.from(scope.querySelectorAll("h2"));
+if(headings.length<3) headings=Array.from(scope.querySelectorAll(".cards h3,section h3"));
+headings=headings.filter(function(h){return h.textContent.trim()});
+if(headings.length>=3&&!document.querySelector(".aph-toc")){
+  var toc=document.createElement("details"); toc.className="aph-toc";
+  var summary=document.createElement("summary"); summary.textContent="NESTA PÁGINA · IR DIRETO AO ASSUNTO";
+  var nav=document.createElement("nav");
+  headings.forEach(function(h,i){
+    if(!h.id) h.id="soteris-secao-"+(i+1);
+    var a=document.createElement("a"); a.href="#"+h.id; a.textContent=h.textContent.trim();
+    nav.appendChild(a);
+  });
+  toc.appendChild(summary); toc.appendChild(nav);
+  var pageHeader=document.querySelector("body > header")||document.querySelector("header");
+  if(pageHeader&&pageHeader.parentElement) pageHeader.insertAdjacentElement("afterend",toc);
+  else scope.insertAdjacentElement("afterbegin",toc);
+}
+</script>
 </body>
 </html>
