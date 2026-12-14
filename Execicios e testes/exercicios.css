@@ -186,7 +186,7 @@ body.aph-page {
   border: 5px solid var(--exercise-cyan);
   background: #0c2635;
 }
-#next, #submit { margin: 22px 0 0 auto !important; }
+#next, #submit { display: block; width: fit-content; margin: 22px auto 0 !important; }
 #result {
   margin: 0 !important;
   padding: clamp(20px, 4vw, 32px) !important;
@@ -241,6 +241,7 @@ body.aph-page {
 .voltar-inicio {
   display: flex !important;
   flex-wrap: wrap;
+  align-items: center !important;
   justify-content: center !important;
   gap: 10px !important;
   margin: 22px 0 0 !important;
@@ -271,3 +272,16 @@ body.aph-page {
 @media (prefers-reduced-motion: reduce) {
   .option, .btn-start, .btn-next, .btn-submit, .btn-voltar, .btn-restart { transition: none !important; }
 }
+
+/* Alinhamento consistente dos controles da prática e do resultado */
+.btn-start, .btn-next, .btn-submit, .btn-voltar, .btn-restart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1.2;
+  text-align: center;
+}
+#next, #submit { display: flex; margin-left: auto !important; margin-right: auto !important; }
+.voltar-inicio { align-items: center !important; }
+.voltar-inicio a { align-self: center; }
